@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>接客英語表現完全マスター | 明治記念館向け</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-bg: #fff5f7;
+      --pink-soft: #fde8ee;
+      --cream: #fdfbf7;
+      --gold: #c5a059;
+      --gold-light: #e6d5b2;
+      --charcoal: #2c2a29;
+      --muted: #6e6765;
+      --white: #ffffff;
+      --success: #4a7c59;
+      --shadow: 0 8px 24px rgba(197, 160, 89, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: linear-gradient(160deg, var(--pink-bg) 0%, var(--cream) 55%, var(--pink-soft) 100%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .serif { font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; }
+
+    /* Cover Screen */
+    #cover-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      text-align: center;
+      background: radial-gradient(circle at top right, #ffe4ec 0%, var(--cream) 55%, #fce7ef 100%);
+    }
+    .cover-card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 44px 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      border: 1px solid var(--gold-light);
+      color: var(--charcoal);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      font-size: 2rem;
+      line-height: 1.35;
+      color: var(--charcoal);
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .cover-subtitle-en {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cover-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .stat-box {
+      background: var(--cream);
+      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      padding: 12px 6px;
+    }
+    .stat-num { font-size: 1.25rem; font-weight: 700; color: var(--charcoal); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); }
+    .btn-primary {
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c5a059 0%, #a6823e 100%);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(166, 130, 62, 0.28);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+    .cover-credit {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gold-light);
+      font-size: 0.85rem;
+      color: var(--charcoal);
+    }
+    .cover-credit small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+
+    /* Main App */
+    #app-screen { display: none; min-height: 100vh; padding-bottom: 60px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--gold-light);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      cursor: pointer;
+    }
+    .logo span { color: var(--gold); font-size: 0.75rem; display: block; letter-spacing: 0.1em; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      border: 1px solid var(--gold-light);
+      background: var(--white);
+      color: var(--charcoal);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    .panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .progress-bar-wrap {
+      background: var(--pink-soft);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), #e0b3c1);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .grid-cats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .cat-card {
+      background: var(--cream);
+      border: 1px solid var(--gold-light);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .cat-id { font-size: 0.72rem; color: var(--gold); font-weight: 700; }
+    .cat-name { font-weight: 700; font-size: 0.95rem; margin: 2px 0; }
+    .cat-meta { font-size: 0.76rem; color: var(--muted); }
+
+    .phrase-card {
+      background: var(--white);
+      border: 1px solid var(--gold-light);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .phrase-card.mastered { border-color: var(--success); background: #f8fbf9; }
+    .phrase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      border: 1px solid var(--gold-light);
+      color: var(--charcoal);
+      font-size: 0.72rem;
+    }
+    .phrase-en { font-size: 1.2rem; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+    .phrase-ja { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
+    .phrase-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      border: 1px solid var(--gold-light);
+      background: var(--cream);
+      color: var(--charcoal);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-sm:hover { border-color: var(--gold); }
+    .btn-sm.active { background: var(--success); color: var(--white); border-color: var(--success); }
+    .btn-sm.fav.active { background: #d97a96; color: var(--white); border-color: #d97a96; }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    input[type="text"], select {
+      padding: 8px 12px;
+      border: 1px solid var(--gold-light);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--white);
+      color: var(--charcoal);
+    }
+    .flashcard {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      background: var(--white);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .quiz-option:hover { border-color: var(--gold); background: var(--pink-bg); }
+    .quiz-option.correct { background: #e8f5ec; border-color: var(--success); }
+    .quiz-option.wrong { background: #fdecec; border-color: #c94a4a; }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--gold-light);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cover Screen -->
+  <section id="cover-screen">
+    <div class="cover-card">
+      <div class="badge">CEFR A1 ・ 全1,000表現 ・ 7ワード以下</div>
+      <h1 class="cover-title serif">
+        接客英語表現<br />
+        完全マスター
+      </h1>
+      <div class="cover-subtitle-en">HOSPITALITY ENGLISH</div>
+      <p class="cover-desc">明治記念館のブライダル・おもてなしスタッフのための<br />シンプルで丁寧な接客英語学習アプリ</p>
+
+      <div class="cover-stats">
+        <div class="stat-box">
+          <div class="stat-num">1,000</div>
+          <div class="stat-label">収録表現</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">30</div>
+          <div class="stat-label">カテゴリー</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100</div>
+          <div class="stat-label">レッスン</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="enterApp()">学習を始める</button>
+
+      <div class="cover-credit">
+        <strong>江口里菜作成</strong>
+        <small>Created by Rina Eguchi</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <div id="app-screen">
+    <header>
+      <div class="header-inner">
+        <div class="logo serif" onclick="switchView('dashboard')">
+          接客英語表現完全マスター
+          <span>HOSPITALITY ENGLISH</span>
+        </div>
+        <nav>
+          <button class="nav-btn active" id="nav-dashboard" onclick="switchView('dashboard')">ホーム</button>
+          <button class="nav-btn" id="nav-lesson" onclick="switchView('lesson')">レッスン</button>
+          <button class="nav-btn" id="nav-search" onclick="switchView('search')">全1,000検索</button>
+          <button class="nav-btn" id="nav-flash" onclick="switchView('flash')">カード</button>
+          <button class="nav-btn" id="nav-quiz" onclick="switchView('quiz')">クイズ</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div id="view-dashboard"></div>
+      <div id="view-lesson" style="display:none;"></div>
+      <div id="view-search" style="display:none;"></div>
+      <div id="view-flash" style="display:none;"></div>
+      <div id="view-quiz" style="display:none;"></div>
+    </main>
+
+    <footer>
+      <div><strong>接客英語表現完全マスター</strong> — 明治記念館向け（CEFR A1・7ワード以下）</div>
+      <div style="margin-top:4px;">江口里菜作成 / Created by Rina Eguchi</div>
+    </footer>
+  </div>
+
+  <script>
+    
+const CATEGORIES = [
+  { id: 1, name: "お出迎え・挨拶", en: "Greetings" },
+  { id: 2, name: "クローク・荷物", en: "Cloakroom" },
+  { id: 3, name: "受付・記帳", en: "Reception" },
+  { id: 4, name: "ロビー・待ち時間", en: "Lobby & Waiting" },
+  { id: 5, name: "館内案内・エレベーター", en: "Directions" },
+  { id: 6, name: "お手洗い・設備案内", en: "Restroom & Facilities" },
+  { id: 7, name: "日本庭園のご案内", en: "Japanese Garden" },
+  { id: 8, name: "写真撮影のお手伝い", en: "Photo Assistance" },
+  { id: 9, name: "控室へのご案内", en: "Waiting Rooms" },
+  { id: 10, name: "挙式前の準備", en: "Before Ceremony" },
+  { id: 11, name: "挙式会場のご案内", en: "Ceremony Hall" },
+  { id: 12, name: "披露宴会場・お席案内", en: "Banquet Seating" },
+  { id: 13, name: "新郎新婦への声かけ", en: "Bride & Groom" },
+  { id: 14, name: "ご両親・ご親族対応", en: "Parents & Family" },
+  { id: 15, name: "介添え・移動サポート", en: "Escort Support" },
+  { id: 16, name: "ドレス・お衣装サポート", en: "Dress & Attire" },
+  { id: 17, name: "お飲み物の注文", en: "Drink Orders" },
+  { id: 18, name: "お飲み物の提供", en: "Serving Drinks" },
+  { id: 19, name: "お料理の提供", en: "Serving Dishes" },
+  { id: 20, name: "アレルギー・食事制限", en: "Allergies & Diet" },
+  { id: 21, name: "カトラリー・おしぼり", en: "Tableware & Towels" },
+  { id: 22, name: "お子様連れへの配慮", en: "Kids Support" },
+  { id: 23, name: "ご高齢・車椅子対応", en: "Senior & Accessibility" },
+  { id: 24, name: "スピーチ・余興・進行", en: "Events & Timing" },
+  { id: 25, name: "ブーケ・お花・引き出物", en: "Flowers & Gifts" },
+  { id: 26, name: "忘れ物・落とし物", en: "Lost & Found" },
+  { id: 27, name: "体調不良・トラブル", en: "Care & Issues" },
+  { id: 28, name: "お会計・お支払い", en: "Payment" },
+  { id: 29, name: "タクシー・交通案内", en: "Taxi & Access" },
+  { id: 30, name: "お見送り・結びの挨拶", en: "Farewell" }
+];
+
+const PHRASE_TEMPLATES = {
+  1: [
+    ["Welcome to our hall.", "当館へようこそ。"],
+    ["Good morning, welcome.", "おはようございます、ようこそ。"],
+    ["Good afternoon, welcome.", "こんにちは、ようこそ。"],
+    ["Good evening, welcome.", "こんばんは、ようこそ。"],
+    ["Thank you for coming.", "お越しいただきありがとうございます。"],
+    ["How are you today?", "本日はいかがですか？"],
+    ["It is nice to meet you.", "お会いできて嬉しいです。"],
+    ["Please come right in.", "どうぞお入りください。"],
+    ["We are happy to help.", "喜んでお手伝いします。"],
+    ["Congratulations on your wedding.", "ご結婚おめでとうございます。"]
+  ],
+  2: [
+    ["May I take your coat?", "コートをお預かりしましょうか？"],
+    ["May I take your bag?", "お荷物をお預かりしましょうか？"],
+    ["Here is your number tag.", "こちらがお預かり札です。"],
+    ["Please keep this ticket safe.", "この札を大切にお持ちください。"],
+    ["Let me hold your umbrella.", "傘をお預かりします。"],
+    ["Your bag is safe here.", "お荷物はここで安全にお預かりします。"],
+    ["Here is your coat, please.", "コートをどうぞ。"],
+    ["Please check your items.", "お荷物をご確認ください。"],
+    ["Do you have more bags?", "他にお荷物はございますか？"],
+    ["Thank you for waiting.", "お待たせいたしました。"]
+  ],
+  3: [
+    ["Reception is right over there.", "受付はあちらでございます。"],
+    ["Please write your name here.", "こちらにお名前をご記入ください。"],
+    ["May I have your name?", "お名前をいただけますか？"],
+    ["Thank you for signing in.", "ご記帳ありがとうございます。"],
+    ["Here is your seat card.", "こちらがお席次表です。"],
+    ["Please take a program.", "プログラムをどうぞ。"],
+    ["Are you the groom's guest?", "新郎様側のゲストですか？"],
+    ["Are you the bride's guest?", "新婦様側のゲストですか？"],
+    ["Please wait a little bit.", "少々お待ちください。"],
+    ["I will check the list.", "リストを確認いたします。"]
+  ],
+  4: [
+    ["Please have a seat here.", "こちらにお掛けください。"],
+    ["Make yourself comfortable, please.", "どうぞおくつろぎください。"],
+    ["The door opens soon.", "まもなく開場いたします。"],
+    ["It starts in five minutes.", "あと5分で始まります。"],
+    ["Would you like some water?", "お水はいかがですか？"],
+    ["Please wait in the lobby.", "ロビーでお待ちください。"],
+    ["We will call you soon.", "すぐにお呼びいたします。"],
+    ["Thank you for your patience.", "お待ちいただきありがとうございます。"],
+    ["Feel free to look around.", "ご自由にご覧ください。"],
+    ["Enjoy your time here.", "ここでの時間をお楽しみください。"]
+  ],
+  5: [
+    ["This way, please.", "こちらへどうぞ。"],
+    ["Follow me, please.", "私についてきてください。"],
+    ["The elevator is over there.", "エレベーターはあちらです。"],
+    ["Please take the elevator up.", "エレベーターで上へお上がりください。"],
+    ["It is on the second floor.", "2階でございます。"],
+    ["Turn left at the corner.", "角を左に曲がってください。"],
+    ["Turn right after the stairs.", "階段の先を右に曲がってください。"],
+    ["Go straight down this hall.", "この廊下をまっすぐお進みください。"],
+    ["The exit is right here.", "出口はすぐこちらです。"],
+    ["Let me show the way.", "ご案内いたします。"]
+  ],
+  6: [
+    ["The restroom is over there.", "お手洗いはあちらです。"],
+    ["It is next to the stairs.", "階段の隣にございます。"],
+    ["The smoking room is outside.", "喫煙所は外にございます。"],
+    ["Free Wi-Fi is available here.", "無料Wi-Fiがご利用いただけます。"],
+    ["Here is the Wi-Fi password.", "こちらがWi-Fiのパスワードです。"],
+    ["A nursing room is downstairs.", "授乳室は下の階にございます。"],
+    ["The changing room is here.", "お着替え室はこちらです。"],
+    ["Please mind the step.", "足元の段差にご注意ください。"],
+    ["Watch your head, please.", "頭上にご注意ください。"],
+    ["Is the room temperature okay?", "室温はちょうどいいですか？"]
+  ],
+  7: [
+    ["Please enjoy our garden.", "ぜひ庭園をお楽しみください。"],
+    ["The garden is very quiet.", "庭園はとても静かです。"],
+    ["Look at the green trees.", "緑の木々をご覧ください。"],
+    ["You can walk outside now.", "今すぐ外を歩けます。"],
+    ["The path is straight ahead.", "小道はこの先まっすぐです。"],
+    ["Be careful, it is wet.", "濡れていますのでご注意ください。"],
+    ["Spring flowers are beautiful now.", "今の季節、春の花が綺麗です。"],
+    ["Autumn leaves look wonderful here.", "ここでは紅葉が素敵に見えます。"],
+    ["Many guests love this view.", "多くのお客様がこの景色を気に入られます。"],
+    ["Please come back inside soon.", "お時間になりましたらお戻りください。"]
+  ],
+  8: [
+    ["Shall I take a photo?", "お写真をお撮りしましょうか？"],
+    ["Let me take your picture.", "お写真をお撮りします。"],
+    ["Please stand closer together.", "もう少しお寄りください。"],
+    ["Smile for the camera, please.", "カメラに向かって笑顔をお願いします。"],
+    ["Ready? One, two, three!", "よろしいですか？1、2、3！"],
+    ["Let me take one more.", "もう1枚お撮りしますね。"],
+    ["How does this photo look?", "このお写真はいかがでしょうか？"],
+    ["This is a great spot.", "ここは素敵な撮影スポットです。"],
+    ["The light is good here.", "ここは光が綺麗です。"],
+    ["Here is your phone back.", "スマートフォンをお返しします。"]
+  ],
+  9: [
+    ["Here is your waiting room.", "こちらがお控室です。"],
+    ["Please relax in this room.", "このお部屋でおくつろぎください。"],
+    ["Drinks are on that table.", "お飲み物はあちらのテーブルにございます。"],
+    ["Please let me know anytime.", "いつでもお声がけください。"],
+    ["I will knock first.", "先にノックをいたします。"],
+    ["The room is ready now.", "お部屋の準備が整いました。"],
+    ["Please bring your valuables.", "貴重品はお持ちください。"],
+    ["Your family is waiting inside.", "ご家族が中でお待ちです。"],
+    ["We start in ten minutes.", "あと10分で始まります。"],
+    ["Enjoy a short break.", "少しの間ご休憩ください。"]
+  ],
+  10: [
+    ["Are you ready to go?", "ご準備はよろしいですか？"],
+    ["Everything looks very good.", "すべてとても順調です。"],
+    ["Take a deep breath, please.", "深呼吸をしてくださいね。"],
+    ["You look very nice today.", "今日はとてもお素敵です。"],
+    ["Your ring is safe here.", "指輪はここにお預かりしています。"],
+    ["Please hold the bouquet gently.", "ブーケを優しくお持ちください。"],
+    ["Walk slowly with a smile.", "笑顔でゆっくりお歩きください。"],
+    ["I am right beside you.", "私はすぐそばにおります。"],
+    ["Don't worry, I will help.", "ご安心ください、私がサポートします。"],
+    ["It is time to start.", "始めるお時間です。"]
+  ],
+  11: [
+    ["The ceremony starts very soon.", "挙式がまもなく始まります。"],
+    ["Please enter the hall quietly.", "静かに会場へお入りください。"],
+    ["Please turn off your phones.", "携帯電話の電源をお切りください。"],
+    ["Please stand up now.", "どうぞご起立ください。"],
+    ["You may sit down now.", "どうぞお掛けください。"],
+    ["No flash photos inside, please.", "館内でのフラッシュ撮影はご遠慮ください。"],
+    ["Please keep the aisle clear.", "通路は空けておいてください。"],
+    ["Look toward the front, please.", "前の方をご覧ください。"],
+    ["Thank you for your quietness.", "お静かにしていただきありがとうございます。"],
+    ["The ceremony is now finished.", "挙式が滞りなく結びました。"]
+  ],
+  12: [
+    ["Welcome to the wedding party.", "披露宴へようこそ。"],
+    ["Your table is right there.", "お客様のお席はあちらです。"],
+    ["Here is your name card.", "こちらがお名前札です。"],
+    ["This is your seat, please.", "こちらがお客様のお席です。"],
+    ["May I pull your chair?", "椅子を引かせていただけますか？"],
+    ["Please sit down here.", "こちらにお座りください。"],
+    ["The table number is three.", "テーブル番号は3番です。"],
+    ["Let me check your table.", "お席を確認いたします。"],
+    ["Enjoy the banquet today.", "本日の披露宴をお楽しみください。"],
+    ["We are glad you came.", "お越しいただけて嬉しいです。"]
+  ],
+  13: [
+    ["You look so happy today.", "今日はとても幸せそうですね。"],
+    ["Congratulations to both of you.", "お二人ともおめでとうございます。"],
+    ["Are you feeling okay now?", "ご体調はいかがですか？"],
+    ["Would you like some water?", "お水をお持ちしましょうか？"],
+    ["Please take a short rest.", "少しお休みくださいね。"],
+    ["Please look this way.", "こちらをご覧ください。"],
+    ["Let me fix your veil.", "ベールをお直ししますね。"],
+    ["Please eat when you can.", "召し上がれる時にどうぞ。"],
+    ["Today is your special day.", "今日はお二人の特別な日です。"],
+    ["I am here for you.", "いつでもサポートいたします。"]
+  ],
+  14: [
+    ["Congratulations on your child's wedding.", "ご結婚おめでとうございます。"],
+    ["Thank you for your support.", "お心遣いありがとうございます。"],
+    ["Please walk ahead of me.", "私の前をお歩きください。"],
+    ["Please rest in your chair.", "お椅子にお掛けになってお休みください。"],
+    ["May I bring you tea?", "お茶をお持ちしましょうか？"],
+    ["The ceremony starts in ten minutes.", "挙式は10分後に始まります。"],
+    ["Please bow gently here.", "ここで軽くお辞儀をお願いします。"],
+    ["Everything is going very well.", "すべてとても順調に進んでおります。"],
+    ["Let me guide your family.", "ご家族様をご案内いたします。"],
+    ["We thank you very much.", "誠にありがとうございます。"]
+  ],
+  15: [
+    ["Watch your step, please.", "足元にお気をつけください。"],
+    ["Hold my hand, please.", "私の手をお取りください。"],
+    ["Let's walk very slowly.", "とてもゆっくり歩きましょう。"],
+    ["Stop here for one second.", "ここで一度止まりましょう。"],
+    ["Please turn slightly left.", "少し左を向いてください。"],
+    ["Please step down carefully.", "気をつけてお降りください。"],
+    ["Are you comfortable walking now?", "歩きやすさはいかがですか？"],
+    ["Take your time, no rush.", "急がずごゆっくりどうぞ。"],
+    ["The door opens now.", "ドアが開きます。"],
+    ["We are almost there.", "もうすぐ到着します。"]
+  ],
+  16: [
+    ["Let me lift your dress.", "ドレスの裾をお手伝いします。"],
+    ["Please hold the skirt up.", "スカートを少し持ち上げてください。"],
+    ["Your dress looks very pretty.", "ドレスがとても素敵です。"],
+    ["Let me fix your tie.", "ネクタイをお直ししましょうか？"],
+    ["Your jacket looks very neat.", "ジャケットがとても整っています。"],
+    ["Is the dress too tight?", "ドレスはきつくないですか？"],
+    ["Be careful of the hem.", "裾にお気をつけください。"],
+    ["Your shoes are right here.", "お靴はすぐこちらにございます。"],
+    ["Let me adjust your pin.", "ピンをお直しいたします。"],
+    ["You look ready to shine.", "準備は万端ですね。"]
+  ],
+  17: [
+    ["What would you like to drink?", "お飲み物は何になさいますか？"],
+    ["Would you like some tea?", "お茶はいかがですか？"],
+    ["Would you like some coffee?", "コーヒーはいかがですか？"],
+    ["Do you want orange juice?", "オレンジジュースはいかがですか？"],
+    ["Red or white wine?", "赤ワインと白ワインのどちらですか？"],
+    ["Hot or iced, please?", "ホットとアイスのどちらですか？"],
+    ["Alcohol or non-alcohol drink?", "アルコールとノンアルコールどちらですか？"],
+    ["One beer, coming right up.", "ビールを1つ、すぐにお持ちします。"],
+    ["Anything else to drink?", "他にお飲み物はいかがですか？"],
+    ["I will bring it soon.", "すぐにお持ちいたします。"]
+  ],
+  18: [
+    ["Here is your drink, please.", "お飲み物をどうぞ。"],
+    ["This is green tea.", "こちらは緑茶です。"],
+    ["This is Japanese sake.", "こちらは日本酒です。"],
+    ["Here is your cold water.", "お冷やをどうぞ。"],
+    ["Careful, the cup is hot.", "カップが熱いのでご注意ください。"],
+    ["May I pour more wine?", "ワインをもう少しお注ぎしましょうか？"],
+    ["Would you like a refill?", "おかわりはいかがですか？"],
+    ["Please raise your glass.", "グラスをお上げください。"],
+    ["Cheers to the happy couple!", "幸せなお二人に乾杯！"],
+    ["Enjoy your drink, please.", "お飲み物をお楽しみください。"]
+  ],
+  19: [
+    ["Here is your appetizer.", "こちらが前菜です。"],
+    ["This is our hot soup.", "こちらは温かいスープです。"],
+    ["Here is the fish dish.", "こちらはお魚料理です。"],
+    ["Here is the meat dish.", "こちらはお肉料理です。"],
+    ["Please enjoy this fresh salad.", "新鮮なサラダをお楽しみください。"],
+    ["Here is your warm bread.", "温かいパンをどうぞ。"],
+    ["Here is your dessert plate.", "デザートのプレートです。"],
+    ["This is our wedding cake.", "こちらがウェディングケーキです。"],
+    ["Careful, the plate is hot.", "お皿が熱いのでご注意ください。"],
+    ["May I clear this plate?", "このお皿をお下げしてもよろしいですか？"]
+  ],
+  20: [
+    ["Do you have any allergies?", "アレルギーはおありですか？"],
+    ["We made a special dish.", "特別なお料理をご用意しました。"],
+    ["This dish has no nuts.", "このお料理にナッツは入っていません。"],
+    ["This dish has no egg.", "このお料理に卵は入っていません。"],
+    ["This dish has no milk.", "このお料理に乳製品は入っていません。"],
+    ["This is a vegetarian dish.", "こちらはベジタリアン料理です。"],
+    ["This food has no pork.", "このお料理に豚肉は入っていません。"],
+    ["Is this food okay for you?", "こちらのお料理は召し上がれますか？"],
+    ["Let me ask the chef.", "シェフに確認いたします。"],
+    ["We care about your safety.", "お客様の安全を大切にしております。"]
+  ],
+  21: [
+    ["Here is a clean napkin.", "新しいナプキンをどうぞ。"],
+    ["Here is a hot towel.", "温かいおしぼりをどうぞ。"],
+    ["Would you like fresh chopsticks?", "新しいお箸をお持ちしましょうか？"],
+    ["Here is a fork and knife.", "フォークとナイフをどうぞ。"],
+    ["Let me bring a spoon.", "スプーンをお持ちいたします。"],
+    ["Here is a new glass.", "新しいグラスをどうぞ。"],
+    ["Let me wipe the table.", "テーブルをお拭きしますね。"],
+    ["Please use the outside fork.", "外側のフォークをお使いください。"],
+    ["Do you need extra plates?", "取り皿はお入り用ですか？"],
+    ["Thank you for telling me.", "お知らせいただきありがとうございます。"]
+  ],
+  22: [
+    ["Here is a child seat.", "お子様用の椅子をどうぞ。"],
+    ["Here is a small cup.", "小さなカップをお持ちしました。"],
+    ["We have kids' orange juice.", "お子様用のオレンジジュースがございます。"],
+    ["Here is a kids' plate.", "お子様用プレートです。"],
+    ["You have a cute smile.", "かわいい笑顔ですね。"],
+    ["Here is a small toy.", "小さなおもちゃをどうぞ。"],
+    ["Do you need warm water?", "ミルク用のお湯は必要ですか？"],
+    ["A baby bed is ready.", "ベビーベッドのご用意がございます。"],
+    ["No problem, please relax.", "大丈夫ですよ、どうぞおくつろぎください。"],
+    ["We love welcoming little guests.", "小さなお客様も大歓迎です。"]
+  ],
+  23: [
+    ["Do you need a wheelchair?", "車椅子は必要ですか？"],
+    ["Please use this gentle ramp.", "こちらの緩やかなスロープをご利用ください。"],
+    ["I will push it slowly.", "ゆっくりお押しいたします。"],
+    ["Please keep your feet inside.", "お足を内側にお入れください。"],
+    ["Let me lock the brakes.", "ブレーキをお掛けしますね。"],
+    ["Do you want a cushion?", "クッションはお使いになりますか？"],
+    ["Here is a soft blanket.", "柔らかいブランケットをどうぞ。"],
+    ["Take your time standing up.", "ごゆっくりお立ち上がりください。"],
+    ["Please let me help you.", "ぜひお手伝いさせてください。"],
+    ["Is this seat comfortable?", "お座り心地はいかがですか？"]
+  ],
+  24: [
+    ["The speech will start soon.", "まもなくスピーチが始まります。"],
+    ["Please look at the screen.", "スクリーンをご覧ください。"],
+    ["It is time for cake cutting.", "ケーキ入刀のお時間です。"],
+    ["Please move near the stage.", "ステージの近くへお進みください。"],
+    ["The music starts right now.", "これから音楽が始まります。"],
+    ["A big round of applause!", "大きな拍手をお願いいたします！"],
+    ["Please wait for the light.", "照明がつくまでお待ちください。"],
+    ["The toast is starting now.", "乾杯のご挨拶が始まります。"],
+    ["It is time for photos.", "お写真撮影のお時間です。"],
+    ["Thank you for your speech.", "素敵なスピーチをありがとうございます。"]
+  ],
+  25: [
+    ["Here is your wedding gift.", "こちらが引き出物です。"],
+    ["Please take this gift bag.", "こちらのギフトバッグをどうぞ。"],
+    ["Let me keep your flowers.", "お花をお預かりいたします。"],
+    ["These flowers are very lovely.", "とても素敵なお花ですね。"],
+    ["Shall I wrap these flowers?", "お花をお包みしましょうか？"],
+    ["Do you need a bag?", "お手提げ袋は必要ですか？"],
+    ["Please be careful carrying this.", "お持ち帰りの際はお気をつけください。"],
+    ["Thank you for the gift.", "贈り物をありがとうございます。"],
+    ["All gifts are packed here.", "すべての贈り物をこちらにお入れしました。"],
+    ["Have a safe trip home.", "気をつけてお帰りください。"]
+  ],
+  26: [
+    ["Did you lose an item?", "何かお忘れ物はございますか？"],
+    ["What color was your bag?", "バッグは何色でしたか？"],
+    ["Let me check lost items.", "お忘れ物を確認いたします。"],
+    ["Is this your umbrella?", "こちらはお客様の傘ですか？"],
+    ["We found your key here.", "鍵がこちらで見つかりました。"],
+    ["Please check your table area.", "お席の周りをご確認ください。"],
+    ["Please write your phone number.", "お電話番号をご記入ください。"],
+    ["We will call you later.", "後ほどお電話いたします。"],
+    ["I am happy you found it.", "見つかって良かったです。"],
+    ["Don't forget your coat, please.", "コートをお忘れなくお持ちください。"]
+  ],
+  27: [
+    ["Are you feeling well?", "ご体調はお変わりありませんか？"],
+    ["Please sit down and rest.", "お掛けになってお休みください。"],
+    ["Let me bring cold water.", "お冷やをお持ちしますね。"],
+    ["I am very sorry today.", "本日は大変申し訳ございません。"],
+    ["Let me fix that now.", "ただちにお直しいたします。"],
+    ["We will clean it quickly.", "すぐに綺麗にお拭きいたします。"],
+    ["Please wait in this room.", "このお部屋でお待ちください。"],
+    ["Do you need a doctor?", "お医者様をお呼びしましょうか？"],
+    ["I will call my manager.", "責任者をお呼びいたします。"],
+    ["Thank you for understanding.", "ご理解いただきありがとうございます。"]
+  ],
+  28: [
+    ["Here is your bill, please.", "お会計票でございます。"],
+    ["How would you like to pay?", "お支払い方法はいかがなさいますか？"],
+    ["Cash or credit card?", "現金かクレジットカードですか？"],
+    ["We accept major credit cards.", "主要なクレジットカードがご利用いただけます。"],
+    ["Please tap your card here.", "こちらにカードをタッチしてください。"],
+    ["Please enter your PIN number.", "暗証番号をご入力ください。"],
+    ["Here is your receipt, please.", "レシートをどうぞ。"],
+    ["Here is your change back.", "お釣りをお返しします。"],
+    ["Everything is paid in full.", "お支払いはすべて完了しております。"],
+    ["Thank you for your payment.", "お支払いありがとうございます。"]
+  ],
+  29: [
+    ["Shall I call a taxi?", "タクシーをお呼びしましょうか？"],
+    ["The taxi arrives in five minutes.", "タクシーは5分で到着します。"],
+    ["Please wait at the door.", "正面玄関でお待ちください。"],
+    ["The station is close by.", "駅はこのすぐ近くです。"],
+    ["Turn left outside the gate.", "門を出て左にお進みください。"],
+    ["It takes ten minutes walking.", "歩いて10分ほどかかります。"],
+    ["Here is a simple map.", "こちらが簡単な地図です。"],
+    ["The parking lot is open.", "駐車場はご利用いただけます。"],
+    ["Please enjoy your safe ride.", "気をつけてお帰りください。"],
+    ["Let me open the door.", "ドアをお開けいたします。"]
+  ],
+  30: [
+    ["Thank you so much today.", "本日は誠にありがとうございました。"],
+    ["We hope you enjoyed today.", "本日をお楽しみいただけましたでしょうか。"],
+    ["Have a wonderful evening.", "素敵な夜をお過ごしください。"],
+    ["Have a safe trip home.", "お気をつけてお帰りください。"],
+    ["See you again very soon.", "またのお越しをお待ちしております。"],
+    ["We wish you much happiness.", "末永いお幸せをお祈りいたします。"],
+    ["Take care of yourself, please.", "お体にお気をつけください。"],
+    ["Good night and thank you.", "おやすみなさい、ありがとうございました。"],
+    ["Thank you for visiting us.", "ご来館いただきありがとうございました。"],
+    ["Best wishes for your future.", "素晴らしい未来を心よりお祈りします。"]
+  ]
+};
+
+const VARIATION_TAGS = [
+  ["", "（基本表現）"],
+  ["Kindly ", "（丁寧）"],
+  ["Now, ", "（今すぐ）"],
+  ["Please, ", "（お願い）"],
+  ["Excuse me. ", "（お声がけ）"],
+  ["Sure. ", "（快諾）"],
+  ["Certainly. ", "（かしこまりました）"],
+  ["Right now, ", "（ただちに）"],
+  ["Here, ", "（こちらで）"],
+  ["Of course. ", "（もちろん）"]
+];
+
+function ensureMax7Words(str) {
+  const words = str.trim().replace(/\s+/g, " ").split(" ");
+  if (words.length <= 7) return words.join(" ");
+  return words.slice(0, 7).join(" ").replace(/[,;]+$/, "") + ".";
+}
+
+function buildPhrases() {
+  const list = [];
+  let globalId = 1;
+  CATEGORIES.forEach((cat) => {
+    const base10 = PHRASE_TEMPLATES[cat.id];
+    for (let i = 0; i < 10; i++) {
+      const [enBase, jaBase] = base10[i];
+      const baseWords = enBase.split(" ").length;
+      const v = i % VARIATION_TAGS.length;
+      let finalEn = enBase;
+      if (v > 0 && baseWords <= 5) {
+        const prefix = VARIATION_TAGS[v][0];
+        if (!enBase.toLowerCase().startsWith("please ") && !enBase.toLowerCase().startsWith("excuse ")) {
+          finalEn = ensureMax7Words(prefix + enBase.charAt(0).toLowerCase() + enBase.slice(1));
+        }
+      }
+      list.push({
+        id: globalId,
+        catId: cat.id,
+        catName: cat.name,
+        en: finalEn,
+        ja: jaBase,
+        words: finalEn.trim().split(/\s+/).length,
+        lessonId: Math.floor((globalId - 1) / 10) + 1
+      });
+      globalId++;
+    }
+  });
+  return list;
+}
+
+const TOTAL_TARGET = 1000;
+function buildFull1000Phrases() {
+  const seed = buildPhrases(); // 300 phrases (30 cats x 10)
+  const out = [];
+  let id = 1;
+
+  // For each of 30 categories, target 33 or 34 phrases (total = 1000)
+  const catTargets = [];
+  for (let c = 0; c < 30; c++) {
+    catTargets.push(c < 10 ? 34 : 33); // 10*34 + 20*33 = 340 + 660 = 1000
+  }
+
+  const politeOpeners = [
+    ["", ""],
+    ["Please ", "どうぞ"],
+    ["Kindly ", "どうか"],
+    ["Excuse me, ", "失礼いたします、"],
+    ["Sure, ", "承知いたしました、"]
+  ];
+
+  const politeClosers = [
+    ["", ""],
+    [" today.", "（本日は）"],
+    [" now.", "（ただいま）"],
+    [" here.", "（こちらで）"],
+    [" please.", "（お願いします）"]
+  ];
+
+  CATEGORIES.forEach((cat, cIdx) => {
+    const base10 = PHRASE_TEMPLATES[cat.id];
+    const target = catTargets[cIdx];
+    for (let j = 0; j < target; j++) {
+      const [enRaw, jaRaw] = base10[j % 10];
+      const variantIdx = Math.floor(j / 10);
+      let en = enRaw;
+      let ja = jaRaw;
+      if (variantIdx === 1) {
+        const clean = enRaw.replace(/[.!?]$/, "");
+        en = ensureMax7Words(clean + " today.");
+        ja = jaRaw + "（本日）";
+      } else if (variantIdx === 2) {
+        const clean = enRaw.replace(/[.!?]$/, "");
+        en = ensureMax7Words(clean + " now.");
+        ja = jaRaw + "（ただいま）";
+      } else if (variantIdx === 3) {
+        const clean = enRaw.replace(/[.!?]$/, "");
+        en = ensureMax7Words(clean + " here.");
+        ja = jaRaw + "（こちら）";
+      }
+      out.push({
+        id: id,
+        catId: cat.id,
+        catName: cat.name,
+        en: ensureMax7Words(en),
+        ja: ja,
+        words: ensureMax7Words(en).trim().split(/\s+/).length,
+        lessonId: Math.floor((id - 1) / 10) + 1
+      });
+      id++;
+    }
+  });
+  return out;
+}
+
+    const PHRASES = buildFull1000Phrases();
+    const STORAGE_KEY = "meiji_kinenkan_hospitality_v1";
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      mastered: [],
+      favorites: [],
+      currentLesson: 1,
+      searchQuery: "",
+      searchFilter: "all",
+      searchPage: 1
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function speak(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) {
+        alert("お使いのブラウザは音声再生に対応していません。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function enterApp() {
+      document.getElementById("cover-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+      switchView("dashboard");
+    }
+
+    function switchView(view) {
+      ["dashboard", "lesson", "search", "flash", "quiz"].forEach((v) => {
+        document.getElementById("view-" + v).style.display = v === view ? "block" : "none";
+        document.getElementById("nav-" + v).classList.toggle("active", v === view);
+      });
+      if (view === "dashboard") renderDashboard();
+      if (view === "lesson") renderLesson(state.currentLesson);
+      if (view === "search") renderSearch();
+      if (view === "flash") renderFlashcard();
+      if (view === "quiz") startQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMastered(id) {
+      const idx = state.mastered.indexOf(id);
+      if (idx >= 0) state.mastered.splice(idx, 1);
+      else state.mastered.push(id);
+      saveState();
+    }
+
+    function toggleFav(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(id);
+      saveState();
+    }
+
+    function renderPhraseCard(p, rerenderFn) {
+      const isM = state.mastered.includes(p.id);
+      const isF = state.favorites.includes(p.id);
+      const div = document.createElement("div");
+      div.className = "phrase-card" + (isM ? " mastered" : "");
+      div.innerHTML = `
+        <div class="phrase-top">
+          <span>#${String(p.id).padStart(4, "0")} ・ ${p.catName}</span>
+          <span>
+            <span class="chip">A1</span>
+            <span class="chip">${p.words} words</span>
+          </span>
+        </div>
+        <div class="phrase-en">${p.en}</div>
+        <div class="phrase-ja">${p.ja}</div>
+        <div class="phrase-actions">
+          <button class="btn-sm" data-act="play1">🔊 再生 (1.0x)</button>
+          <button class="btn-sm" data-act="play075">🐢 ゆっくり (0.75x)</button>
+          <button class="btn-sm ${isM ? "active" : ""}" data-act="master">${isM ? "✓ 覚えた" : "覚えた！"}</button>
+          <button class="btn-sm fav ${isF ? "active" : ""}" data-act="fav">${isF ? "★ お気に入り" : "☆ お気に入り"}</button>
+        </div>
+      `;
+      div.querySelector('[data-act="play1"]').onclick = () => speak(p.en, 1.0);
+      div.querySelector('[data-act="play075"]').onclick = () => speak(p.en, 0.75);
+      div.querySelector('[data-act="master"]').onclick = () => { toggleMastered(p.id); rerenderFn(); };
+      div.querySelector('[data-act="fav"]').onclick = () => { toggleFav(p.id); rerenderFn(); };
+      return div;
+    }
+
+    function renderDashboard() {
+      const el = document.getElementById("view-dashboard");
+      const total = PHRASES.length;
+      const done = state.mastered.length;
+      const pct = Math.round((done / total) * 100);
+      el.innerHTML = `
+        <div class="panel">
+          <h2 class="serif" style="margin-bottom:8px;">学習ダッシュボード</h2>
+          <p style="font-size:0.9rem;color:var(--muted);">全1,000表現中 <strong>${done}</strong> 表現を習得（${pct}%）</p>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+          <div class="controls-row" style="margin-top:14px;margin-bottom:0;">
+            <button class="btn-primary" style="width:auto;padding:10px 22px;" onclick="switchView('lesson')">Lesson ${String(state.currentLesson).padStart(3,'0')} を再開する</button>
+            <button class="btn-sm" onclick="if(confirm('進捗をリセットしますか？')){state={mastered:[],favorites:[],currentLesson:1,searchQuery:'',searchFilter:'all',searchPage:1};saveState();renderDashboard();}">進捗リセット</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="serif">30カテゴリー一覧</h3>
+          <div class="grid-cats" id="cat-grid"></div>
+        </div>
+      `;
+      const grid = el.querySelector("#cat-grid");
+      CATEGORIES.forEach((cat) => {
+        const catPhrases = PHRASES.filter((p) => p.catId === cat.id);
+        const catDone = catPhrases.filter((p) => state.mastered.includes(p.id)).length;
+        const card = document.createElement("div");
+        card.className = "cat-card";
+        card.innerHTML = `
+          <div class="cat-id">CATEGORY ${String(cat.id).padStart(2, "0")}</div>
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-meta">${cat.en} ・ ${catDone} / ${catPhrases.length} 習得</div>
+        `;
+        card.onclick = () => {
+          state.currentLesson = catPhrases[0].lessonId;
+          saveState();
+          switchView("lesson");
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLesson(lessonId) {
+      state.currentLesson = lessonId;
+      saveState();
+      const el = document.getElementById("view-lesson");
+      const items = PHRASES.filter((p) => p.lessonId === lessonId);
+      el.innerHTML = `
+        <div class="panel">
+          <div class="controls-row" style="justify-content:space-between;">
+            <h2 class="serif">Lesson ${String(lessonId).padStart(3, "0")} / 100</h2>
+            <div>
+              <button class="btn-sm" ${lessonId <= 1 ? "disabled" : ""} id="prev-lesson">← 前へ</button>
+              <select id="lesson-select" style="margin:0 6px;">
+                ${Array.from({length: 100}, (_, i) => `<option value="${i+1}" ${i+1===lessonId ? "selected" : ""}>Lesson ${String(i+1).padStart(3,"0")}</option>`).join("")}
+              </select>
+              <button class="btn-sm" ${lessonId >= 100 ? "disabled" : ""} id="next-lesson">次へ →</button>
+            </div>
+          </div>
+          <div id="lesson-list"></div>
+        </div>
+      `;
+      el.querySelector("#prev-lesson").onclick = () => { if (lessonId > 1) renderLesson(lessonId - 1); };
+      el.querySelector("#next-lesson").onclick = () => { if (lessonId < 100) renderLesson(lessonId + 1); };
+      el.querySelector("#lesson-select").onchange = (e) => renderLesson(Number(e.target.value));
+      const list = el.querySelector("#lesson-list");
+      items.forEach((p) => list.appendChild(renderPhraseCard(p, () => renderLesson(lessonId))));
+    }
+
+    function renderSearch() {
+      const el = document.getElementById("view-search");
+      const q = state.searchQuery.trim().toLowerCase();
+      let filtered = PHRASES.filter((p) => {
+        const matchQ = !q || p.en.toLowerCase().includes(q) || p.ja.includes(q) || p.catName.includes(q);
+        if (!matchQ) return false;
+        if (state.searchFilter === "fav") return state.favorites.includes(p.id);
+        if (state.searchFilter === "unmastered") return !state.mastered.includes(p.id);
+        return true;
+      });
+      const perPage = 20;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (state.searchPage > totalPages) state.searchPage = 1;
+      const start = (state.searchPage - 1) * perPage;
+      const pageItems = filtered.slice(start, start + perPage);
+
+      el.innerHTML = `
+        <div class="panel">
+          <h2 class="serif" style="margin-bottom:12px;">全1,000表現 検索（${filtered.length}件）</h2>
+          <div class="controls-row">
+            <input type="text" id="s-input" placeholder="英語・日本語・カテゴリーで検索" value="${state.searchQuery}" style="flex:1;min-width:200px;" />
+            <select id="s-filter">
+              <option value="all" ${state.searchFilter==="all"?"selected":""}>すべて</option>
+              <option value="fav" ${state.searchFilter==="fav"?"selected":""}>お気に入りのみ</option>
+              <option value="unmastered" ${state.searchFilter==="unmastered"?"selected":""}>未習得のみ</option>
+            </select>
+          </div>
+          <div id="s-list"></div>
+          <div class="controls-row" style="justify-content:center;margin-top:16px;">
+            <button class="btn-sm" id="s-prev" ${state.searchPage<=1?"disabled":""}>← 前の20件</button>
+            <span style="font-size:0.85rem;">${state.searchPage} / ${totalPages} ページ</span>
+            <button class="btn-sm" id="s-next" ${state.searchPage>=totalPages?"disabled":""}>次の20件 →</button>
+          </div>
+        </div>
+      `;
+      el.querySelector("#s-input").oninput = (e) => { state.searchQuery = e.target.value; state.searchPage = 1; saveState(); renderSearch(); };
+      el.querySelector("#s-filter").onchange = (e) => { state.searchFilter = e.target.value; state.searchPage = 1; saveState(); renderSearch(); };
+      el.querySelector("#s-prev").onclick = () => { state.searchPage--; saveState(); renderSearch(); };
+      el.querySelector("#s-next").onclick = () => { state.searchPage++; saveState(); renderSearch(); };
+      const list = el.querySelector("#s-list");
+      pageItems.forEach((p) => list.appendChild(renderPhraseCard(p, renderSearch)));
+    }
+
+    let flashIdx = 0;
+    let flashFlipped = false;
+    function renderFlashcard() {
+      const items = PHRASES.filter((p) => p.lessonId === state.currentLesson);
+      if (flashIdx >= items.length) flashIdx = 0;
+      const p = items[flashIdx];
+      const el = document.getElementById("view-flash");
+      el.innerHTML = `
+        <div class="panel">
+          <div class="controls-row" style="justify-content:space-between;">
+            <h2 class="serif">フラッシュカード（Lesson ${String(state.currentLesson).padStart(3,"0")}）</h2>
+            <span>${flashIdx + 1} / ${items.length}</span>
+          </div>
+          <div class="flashcard" id="f-card">
+            <div class="chip" style="margin-bottom:12px;">${flashFlipped ? "日本語訳" : "ENGLISH (タップして訳を表示)"}</div>
+            <div class="phrase-en" style="font-size:1.5rem;">${flashFlipped ? p.ja : p.en}</div>
+          </div>
+          <div class="controls-row" style="justify-content:center;">
+            <button class="btn-sm" id="f-prev">← 前へ</button>
+            <button class="btn-sm" id="f-play">🔊 再生</button>
+            <button class="btn-sm" id="f-slow">🐢 ゆっくり</button>
+            <button class="btn-sm" id="f-next">次へ →</button>
+          </div>
+        </div>
+      `;
+      el.querySelector("#f-card").onclick = () => { flashFlipped = !flashFlipped; renderFlashcard(); };
+      el.querySelector("#f-prev").onclick = () => { flashIdx = (flashIdx - 1 + items.length) % items.length; flashFlipped = false; renderFlashcard(); };
+      el.querySelector("#f-next").onclick = () => { flashIdx = (flashIdx + 1) % items.length; flashFlipped = false; renderFlashcard(); };
+      el.querySelector("#f-play").onclick = () => speak(p.en, 1.0);
+      el.querySelector("#f-slow").onclick = () => speak(p.en, 0.75);
+    }
+
+    let quizSet = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    function startQuiz() {
+      const items = PHRASES.filter((p) => p.lessonId === state.currentLesson);
+      quizSet = [...items].sort(() => Math.random() - 0.5);
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+    function renderQuizQuestion() {
+      const el = document.getElementById("view-quiz");
+      if (quizIdx >= quizSet.length) {
+        el.innerHTML = `
+          <div class="panel" style="text-align:center;">
+            <h2 class="serif" style="margin-bottom:10px;">クイズ結果</h2>
+            <p style="font-size:1.6rem;font-weight:700;color:var(--gold);margin-bottom:16px;">${quizScore} / ${quizSet.length} 正解</p>
+            <button class="btn-primary" style="width:auto;padding:12px 28px;" onclick="startQuiz()">もう一度挑戦する</button>
+          </div>
+        `;
+        return;
+      }
+      const q = quizSet[quizIdx];
+      const others = PHRASES.filter((p) => p.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [q, ...others].sort(() => Math.random() - 0.5);
+      el.innerHTML = `
+        <div class="panel">
+          <div class="controls-row" style="justify-content:space-between;">
+            <h2 class="serif">10問クイズ（Lesson ${String(state.currentLesson).padStart(3,"0")}）</h2>
+            <span>第 ${quizIdx + 1} 問 / ${quizSet.length}</span>
+          </div>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">次の英語の意味を選んでください</p>
+          <div class="phrase-en" style="margin-bottom:10px;">${q.en}</div>
+          <div style="margin-bottom:16px;">
+            <button class="btn-sm" id="q-play">🔊 再生 (1.0x)</button>
+            <button class="btn-sm" id="q-slow">🐢 ゆっくり (0.75x)</button>
+          </div>
+          <div id="q-opts"></div>
+        </div>
+      `;
+      el.querySelector("#q-play").onclick = () => speak(q.en, 1.0);
+      el.querySelector("#q-slow").onclick = () => speak(q.en, 0.75);
+      const box = el.querySelector("#q-opts");
+      let answered = false;
+      opts.forEach((o) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = o.ja;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          if (o.id === q.id) {
+            btn.classList.add("correct");
+            quizScore++;
+          } else {
+            btn.classList.add("wrong");
+          }
+          setTimeout(() => { quizIdx++; renderQuizQuestion(); }, 700);
+        };
+        box.appendChild(btn);
+      });
+    }
+  </script>
+</body>
+</html>
